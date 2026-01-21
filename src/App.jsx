@@ -26,7 +26,7 @@ const App = () => {
         },
         {
           headers: {
-            Authorization: `Bearer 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`,
+            Authorization: `Bearer ${import.meta.env.VITE_OPENROUTER_API_KEY}`,
             'Content-Type': 'application/json',
           }
         }
@@ -59,7 +59,7 @@ const App = () => {
 
   return (
     <div className={`${darkMode ? "bg-[#1E1B4B] text-white" : "bg-gray-100 text-gray-900"} min-h-screen flex flex-col items-center px-4 py-10 transition-colors`}>
-      
+
       {/* Header + Dark Mode Toggle */}
       <div className='flex justify-between items-center w-full max-w-3xl mb-6'>
         <h1 className='text-3xl font-bold'>🎨 AI Color Palette</h1>
@@ -93,13 +93,13 @@ const App = () => {
       {colors.length > 0 && (
         <div className='grid grid-cols-1 sm:grid-cols-3 md:grid-cols-5 gap-6 mt-10'>
           {colors.map((col, index) => (
-            <div 
-              key={index} 
+            <div
+              key={index}
               className='flex flex-col items-center cursor-pointer p-3 rounded-lg hover:scale-105 transition-transform'
               onClick={() => handleCopy(col)}
             >
-              <div 
-                className='w-32 h-32 rounded mb-2 shadow-lg' 
+              <div
+                className='w-32 h-32 rounded mb-2 shadow-lg'
                 style={{ backgroundColor: col }}
               ></div>
               <p className='text-lg font-mono'>
